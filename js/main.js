@@ -1,0 +1,219 @@
+// GitHub 사용자 이름만 본인의 계정으로 변경하세요.
+const GITHUB_USERNAME = "yoga9137";
+const REPO_LIMIT = 6;
+
+const root = document.documentElement;
+const themeToggle = document.querySelector(".theme-toggle");
+const menuToggle = document.querySelector(".menu-toggle");
+const navMenu = document.querySelector("#nav-menu");
+const header = document.querySelector(".site-header");
+const backToTop = document.querySelector("#back-to-top");
+const projectsGrid = document.querySelector("#projects-grid");
+const projectsStatus = document.querySelector("#projects-status");
+const languageFilter = document.querySelector("#language-filter");
+const projectCount = document.querySelector("#project-count");
+
+let repositories = [];
+let selectedLanguage = "all";
+
+// 테마: 저장된 값이 없으면 시스템 설정을 따릅니다.
+const savedTheme = localStorage.getItem("portfolio-theme");
+const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+setTheme(savedTheme || (systemPrefersDark ? "dark" : "light"));
+
+function setTheme(theme) {
+  root.dataset.theme = theme;
+  localStorage.setItem("portfolio-theme", theme);
+  themeToggle.textContent = theme === "dark" ? "☀" : "☾";
+  themeToggle.setAttribute("aria-label", theme === "dark" ? "라이트 모드 전환" : "다크 모드 전환");
+}
+
+themeToggle.addEventListener("click", () => {
+  const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+  setTheme(nextTheme);
+});
+
+menuToggle.addEventListener("click", () => {
+  const isOpen = navMenu.classList.toggle("active");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
+  menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-menu a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navMenu.classList.remove("active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "☰";
+  });
+});
+
+// 스크롤 60px에서 헤더 스타일, 300px에서 맨 위 버튼 표시
+window.addEventListener("scroll", () => {
+  header.classList.toggle("scrolled", window.scrollY > 60);
+  backToTop.classList.toggle("visible", window.scrollY > 300);
+});
+
+backToTop.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// 스크롤 애니메이션: 요소가 20% 보이면 표시
+const observer = new IntersectionObserver((entries, currentObserver) => {
+  entries.forEach(({ isIntersecting, target }) => {
+    if (isIntersecting) {
+      target.classList.add("visible");
+      currentObserver.unobserve(target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+
+function renderProjects(items) {
+  projectsGrid.innerHTML = items.map((repo) => `
+    <article class="project-card">
+      <div class="project-card-top"><span>⌘</span><span>↗</span></div>
+      <h3>${escapeHTML(repo.name)}</h3>
+      <p>${escapeHTML(repo.description || "프로젝트 설명이 등록되지 않았습니다.")}</p>
+      <div class="project-meta">
+        <span>● ${escapeHTML(repo.language || "기타")}</span>
+        <span>★ ${repo.stargazers_count}</span>
+        <span>⑂ ${repo.forks_count}</span>
+      </div>
+      <a class="project-link" href="${repo.html_url}" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+    </article>
+  `).join("");
+  projectCount.textContent = `${items.length} PROJECT${items.length === 1 ? "" : "S"}`;
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  })[character]);
+}
+
+function renderFilteredProjects() {
+  const filtered = selectedLanguage === "all"
+    ? repositories
+    : repositories.filter(({ language }) => language === selectedLanguage);
+  if (filtered.length === 0) {
+    projectsGrid.innerHTML = "";
+    projectsStatus.hidden = false;
+    projectsStatus.textContent = "선택한 언어의 프로젝트가 없습니다.";
+    projectCount.textContent = "0 PROJECTS";
+    return;
+  }
+  projectsStatus.hidden = true;
+  renderProjects(filtered);
+}
+
+function renderError(message) {
+  projectsGrid.innerHTML = "";
+  projectsStatus.hidden = false;
+  projectsStatus.innerHTML = `${escapeHTML(message)} <button class="retry-button" id="retry-projects" type="button">다시 시도</button>`;
+  document.querySelector("#retry-projects").addEventListener("click", loadProjects);
+}
+
+async function loadProjects() {
+  if (!GITHUB_USERNAME || GITHUB_USERNAME === "YOUR_GITHUB_USERNAME") {
+    renderError("js/main.js에서 GITHUB_USERNAME을 본인의 GitHub 아이디로 설정하세요.");
+    return;
+  }
+
+  projectsStatus.hidden = false;
+  projectsStatus.innerHTML = '<span class="spinner"></span> GitHub 프로젝트를 불러오는 중...';
+  projectsGrid.innerHTML = "";
+
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?sort=updated&per_page=100`,
+      { headers: { Accept: "application/vnd.github+json" } }
+    );
+    if (!response.ok) {
+      if (response.status === 403) throw new Error("GitHub API 요청 한도에 도달했습니다. 잠시 후 다시 시도해 주세요.");
+      if (response.status === 404) throw new Error("GitHub 사용자를 찾을 수 없습니다. 아이디를 확인하세요.");
+      throw new Error(`프로젝트를 불러올 수 없습니다. (HTTP ${response.status})`);
+    }
+
+    const data = await response.json();
+    repositories = data
+      .filter(({ fork, name }) => !fork && name)
+      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+      .slice(0, REPO_LIMIT);
+
+    if (repositories.length === 0) {
+      projectsStatus.hidden = false;
+      projectsStatus.textContent = "표시할 프로젝트가 없습니다.";
+      projectCount.textContent = "0 PROJECTS";
+      return;
+    }
+
+    const languages = [...new Set(repositories.map(({ language }) => language).filter(Boolean))].sort();
+    languageFilter.innerHTML = '<option value="all">모든 언어</option>' +
+      languages.map((language) => `<option value="${escapeHTML(language)}">${escapeHTML(language)}</option>`).join("");
+    selectedLanguage = "all";
+    languageFilter.value = "all";
+    renderFilteredProjects();
+  } catch (error) {
+    renderError(error.message || "프로젝트를 불러올 수 없습니다.");
+  }
+}
+
+languageFilter.addEventListener("change", (event) => {
+  selectedLanguage = event.target.value;
+  renderFilteredProjects();
+});
+
+// 폼 검증: 실제 메일 전송 대신 입력값 검증과 성공 안내를 수행합니다.
+const contactForm = document.querySelector("#contact-form");
+const formFeedback = document.querySelector("#form-feedback");
+const fields = {
+  name: document.querySelector("#name"),
+  email: document.querySelector("#email"),
+  message: document.querySelector("#message")
+};
+
+function showFieldError(fieldName, message) {
+  const field = fields[fieldName];
+  document.querySelector(`#${fieldName}-error`).textContent = message;
+  field.setAttribute("aria-invalid", message ? "true" : "false");
+}
+
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  formFeedback.textContent = "";
+
+  const { name, email, message } = Object.fromEntries(new FormData(contactForm));
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const errors = {
+    name: name.trim() ? "" : "이름을 입력해 주세요.",
+    email: !email.trim() ? "이메일을 입력해 주세요." : (!emailPattern.test(email) ? "올바른 이메일 형식이 아닙니다." : ""),
+    message: message.trim() ? "" : "메시지를 입력해 주세요."
+  };
+
+  Object.entries(errors).forEach(([field, error]) => showFieldError(field, error));
+  const isValid = Object.values(errors).every((error) => error === "");
+
+  if (isValid) {
+    formFeedback.textContent = "입력 내용이 확인되었습니다. 실제 이메일 전송 기능은 별도 서비스 연동이 필요합니다.";
+    contactForm.reset();
+    Object.keys(fields).forEach((field) => showFieldError(field, ""));
+  }
+});
+
+Object.entries(fields).forEach(([fieldName, field]) => {
+  field.addEventListener("input", () => {
+    if (field.value.trim()) showFieldError(fieldName, "");
+  });
+});
+
+// 프로필 링크도 설정한 GitHub 계정으로 연결
+if (GITHUB_USERNAME !== "YOUR_GITHUB_USERNAME") {
+  const profileURL = `https://github.com/${encodeURIComponent(GITHUB_USERNAME)}`;
+  document.querySelector("#github-profile-link").href = profileURL;
+  document.querySelector("#footer-github").href = profileURL;
+}
+
+document.querySelector("#year").textContent = new Date().getFullYear();
+loadProjects();
