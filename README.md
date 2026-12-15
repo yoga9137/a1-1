@@ -5,7 +5,7 @@
 ## 1. 실행 방법
 
 1. VS Code에서 프로젝트 폴더를 엽니다.
-2. `js/main.js` 파일의 `GITHUB_USERNAME` 값을 본인의 GitHub 아이디로 변경합니다.
+2. `js/main.js` 파일의 `GITHUB_USERNAME` 값을 본인의 GitHub 아이디(yoga9137)로 변경합니다.
 3. VS Code 확장 프로그램 **Live Server**를 설치합니다.
 4. `index.html`을 우클릭하고 **Open with Live Server**를 선택합니다.
 
