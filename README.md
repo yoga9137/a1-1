@@ -79,7 +79,7 @@ a1-1/
 ![데스크톱 스크린샷](./images/desktop.png)
 
 - 모바일 스크린샷<br>
-<img src="./images/mobile.png" width="200" height="400"/>
+<img src="./images/mobile.jpg" width="200" height="444"/>
 - 다크 모드 스크린샷
 ![alt text](./images/darkmode.png)
 
