@@ -84,7 +84,7 @@ a1-1/
 ![alt text](./images/darkmode.png)
 
 - [ ] GitHub Pages URL을 제출 문서에 기록
-![gitpageurl](./images/pageurl.png)
+![깃허브URL](./images/pageurl.png)
 
 ## 9. 보너스 과제
 
@@ -95,7 +95,9 @@ a1-1/
 ![타이핑효과](./images/typing.png)
 
 ### 다. 폼 실제 전송
+![메일전송](./images/emailsend.png)
 
+![메일수신](./images/emailrecv.png)
 
 ## 9. 참고 사항
 
