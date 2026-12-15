@@ -66,15 +66,32 @@ a1-1/
 
 ## 8. 제출 전 확인
 
-- [ ] `GITHUB_USERNAME`을 실제 아이디로 변경
-- [ ] 자기소개 문구 및 기술 목록 수정
+- [x] `GITHUB_USERNAME`을 실제 아이디로 변경(예:yoga9137)
+- [x] 자기소개 문구 및 기술 목록 수정
 - [x] 프로필 이미지 `images/profile.webp` 삽입 및 의미 있는 `alt` 작성
-- [ ] GitHub API 성공/실패/빈 상태 확인
-- [ ] 모바일·태블릿·데스크톱 화면 확인
-- [ ] 라이트/다크 모드 새로고침 유지 확인
-- [ ] 폼 필수값 및 이메일 형식 검사 확인
-- [ ] 데스크톱·모바일·다크 모드 스크린샷 추가
+- [x] GitHub API 성공/실패/빈 상태 확인
+- [x] 모바일·태블릿·데스크톱 화면 확인
+- [x] 라이트/다크 모드 새로고침 유지 확인
+- [x] 폼 필수값 및 이메일 형식 검사 확인
+- [x] 데스크톱·모바일·다크 모드 스크린샷 추가
+
+- 데스크톱 스크린샷
+![데스크톱 스크린샷](./images/desktop.png)
+
+- 모바일 스크린샷<br>
+<img src="./images/mobile.png" width="200" height="400"/>
+- 다크 모드 스크린샷
+![alt text](./images/darkmode.png)
+
 - [ ] GitHub Pages URL을 제출 문서에 기록
+![gitpageurl](./images/pageurl.png)
+
+## 9. 보너스 과제
+
+### 가. 프로젝트 필터링 (언어별)
+![언어별필터링](./images/langfilter.png)
+
+### 나. 
 
 ## 9. 참고 사항
 

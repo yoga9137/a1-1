@@ -217,3 +217,43 @@ if (GITHUB_USERNAME !== "YOUR_GITHUB_USERNAME") {
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 loadProjects();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const target = document.getElementById("typing-title");
+  const line1 = "기술을 배우고,\n";
+  const line2 = "현실 문제를 해결합니다.";
+
+  let index1 = 0;
+  let index2 = 0;
+  let spanElement = null;
+
+  function typeWriter() {
+    // 1단계: 첫 번째 줄 타이핑
+    if (index1 < line1.length) {
+      target.append(line1.charAt(index1));
+      index1++;
+      setTimeout(typeWriter, getRandomSpeed());
+    } 
+    // 2단계: gradient-text span 생성 후 두 번째 줄 타이핑
+    else if (index2 < line2.length) {
+      if (!spanElement) {
+        spanElement = document.createElement("span");
+        spanElement.className = "gradient-text";
+        target.appendChild(spanElement);
+      }
+      spanElement.textContent += line2.charAt(index2);
+      index2++;
+      setTimeout(typeWriter, getRandomSpeed());
+    } 
+    // 3단계: 완료 후 커서 숨김
+    else {
+      setTimeout(() => target.classList.add("done"), 1500);
+    }
+  }
+
+  function getRandomSpeed() {
+    return Math.floor(Math.random() * 40) + 70;
+  }
+
+  typeWriter();
+});
