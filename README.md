@@ -1,6 +1,6 @@
 # 홍익팜 포트폴리오 웹사이트
 
-순수 HTML, CSS, JavaScript로 제작한 반응형 개인 포트폴리오입니다.
+순수 HTML, CSS, JavaScript로 제작한 반응형 개인 포트폴리오(hongikfarm-portfolio)입니다.
 
 ## 1. 실행 방법
 
@@ -12,7 +12,7 @@
 ## 2. 폴더 구조
 
 ```text
-hongikfarm_portfolio/
+a1-1/
 ├── index.html
 ├── README.md
 ├── css/
@@ -57,12 +57,12 @@ hongikfarm_portfolio/
 
 ## 7. GitHub Pages 배포
 
-1. GitHub에 새 저장소를 만듭니다. 예: `hongikfarm-portfolio`
+1. GitHub에 새 저장소를 만듭니다. 예: `a1-1`
 2. 이 폴더의 파일을 저장소 루트에 업로드하거나 Git으로 push합니다.
 3. GitHub 저장소의 **Settings → Pages**로 이동합니다.
 4. Build and deployment에서 `Deploy from a branch`를 선택합니다.
 5. Branch는 `main`, 폴더는 `/ (root)`로 선택하고 Save를 누릅니다.
-6. 배포 완료 후 `https://본인아이디.github.io/hongikfarm-portfolio/` 주소로 접속합니다.
+6. 배포 완료 후 `https://본인아이디.github.io/a1-1/` 주소로 접속합니다.
 
 ## 8. 제출 전 확인
 
