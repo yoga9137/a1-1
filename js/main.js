@@ -165,9 +165,10 @@ languageFilter.addEventListener("change", (event) => {
   renderFilteredProjects();
 });
 
-// 폼 검증: 실제 메일 전송 대신 입력값 검증과 성공 안내를 수행합니다.
+// 폼 검증 및 Formspree 실제 이메일 전송
 const contactForm = document.querySelector("#contact-form");
 const formFeedback = document.querySelector("#form-feedback");
+const submitBtn = document.querySelector("#submit-btn");
 const fields = {
   name: document.querySelector("#name"),
   email: document.querySelector("#email"),
@@ -180,7 +181,7 @@ function showFieldError(fieldName, message) {
   field.setAttribute("aria-invalid", message ? "true" : "false");
 }
 
-contactForm.addEventListener("submit", (event) => {
+contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   formFeedback.textContent = "";
 
@@ -195,10 +196,42 @@ contactForm.addEventListener("submit", (event) => {
   Object.entries(errors).forEach(([field, error]) => showFieldError(field, error));
   const isValid = Object.values(errors).every((error) => error === "");
 
-  if (isValid) {
-    formFeedback.textContent = "입력 내용이 확인되었습니다. 실제 이메일 전송 기능은 별도 서비스 연동이 필요합니다.";
-    contactForm.reset();
-    Object.keys(fields).forEach((field) => showFieldError(field, ""));
+  // 유효성 검사를 통과하지 못하면 전송 중단
+  if (!isValid) return;
+
+  // 1. 유효성 검사 통과 후 Formspree로 전송 (폼 초기화 전에 데이터 먼저 추출)
+  const formData = new FormData(contactForm);
+  const originalBtnHTML = submitBtn.innerHTML;
+  submitBtn.disabled = true;
+  submitBtn.textContent = "전송 중...";
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: contactForm.method,
+      body: formData,
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (response.ok) {
+      formFeedback.style.color = "#16a34a";
+      formFeedback.textContent = "메시지가 성공적으로 전송되었습니다! 감사합니다.";
+      contactForm.reset(); // 전송 성공 후에 폼 초기화
+      Object.keys(fields).forEach((field) => showFieldError(field, ""));
+    } else {
+      const result = await response.json();
+      formFeedback.style.color = "#dc2626";
+      formFeedback.textContent = result.errors
+        ? result.errors.map((err) => err.message).join(", ")
+        : "전송에 실패했습니다. 다시 시도해 주세요.";
+    }
+  } catch (error) {
+    formFeedback.style.color = "#dc2626";
+    formFeedback.textContent = "네트워크 오류가 발생했습니다. 인터넷 연결을 확인해 주세요.";
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalBtnHTML;
   }
 });
 

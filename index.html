@@ -94,12 +94,12 @@
     </section>
 
     <section class="section container contact-section" id="contact">
-      <div class="contact-intro reveal"><p class="eyebrow">04 / CONTACT</p><h2>함께 만들고<br><span class="gradient-text">싶은 일이 있나요?</span></h2><p>교육, 소프트웨어, AI·스마트팜 프로젝트에 관한 제안이나 문의를 남겨주세요.</p><div class="contact-note">보내주신 내용은 이 페이지 안에서 입력 검증되며, 실제 이메일 전송 기능은 아직 연결되어 있지 않습니다.</div></div>
-      <form class="contact-form reveal" id="contact-form" novalidate>
+      <div class="contact-intro reveal"><p class="eyebrow">04 / CONTACT</p><h2>함께 만들고<br><span class="gradient-text">싶은 일이 있나요?</span></h2><p>교육, 소프트웨어, AI·스마트팜 프로젝트에 관한 제안이나 문의를 남겨주세요.</p><div class="contact-note">보내주신 내용은 이메일로 안전하게 전달되며, 확인 후 빠르게 답변드리겠습니다.</div></div>
+      <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/mpprroao" method="POST">
         <div class="form-field"><label for="name">이름</label><input id="name" name="name" type="text" placeholder="이름을 입력하세요" autocomplete="name"><small class="field-error" id="name-error"></small></div>
         <div class="form-field"><label for="email">이메일</label><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email"><small class="field-error" id="email-error"></small></div>
         <div class="form-field"><label for="message">메시지</label><textarea id="message" name="message" rows="5" placeholder="문의 내용을 입력하세요"></textarea><small class="field-error" id="message-error"></small></div>
-        <button class="button primary submit-button" type="submit">메시지 확인하기 <span>↗</span></button>
+        <button class="button primary submit-button" id="submit-btn" type="submit">메시지 확인하기 <span>↗</span></button>
         <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
       </form>
     </section>
