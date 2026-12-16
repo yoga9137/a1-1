@@ -16,6 +16,7 @@ const projectCount = document.querySelector("#project-count");
 let repositories = [];
 let selectedLanguage = "all";
 
+/* 사용자 기기(OS/브라우저)가 다크 모드일 때 자동 적용 (보너스문제) */
 // 테마: 저장된 값이 없으면 시스템 설정을 따릅니다.
 const savedTheme = localStorage.getItem("portfolio-theme");
 const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
