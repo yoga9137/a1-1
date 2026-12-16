@@ -88,7 +88,7 @@ a1-1/
 <img src="./images/mobile.jpg" width="200" height="444"/>
 
 - 다크 모드 스크린샷
-![alt text](./images/darkmode.png)
+![다크모드 스크린샷](./images/darkmode.png)
 
 - GitHub Pages URL을 브라우저 주소창 입력 -> 페이지 확인
 ![깃허브URL](./images/pageurl.png)
