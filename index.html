@@ -96,6 +96,8 @@
 
     <section class="section container contact-section" id="contact">
       <div class="contact-intro reveal"><p class="eyebrow">04 / CONTACT</p><h2>함께 만들고<br><span class="gradient-text">싶은 일이 있나요?</span></h2><p>교육, 소프트웨어, AI·스마트팜 프로젝트에 관한 제안이나 문의를 남겨주세요.</p><div class="contact-note">보내주신 내용은 이메일로 안전하게 전달되며, 확인 후 빠르게 답변드리겠습니다.</div></div>
+      <!-- Formspree(폼스프리)에 가입해 전용 엔드포인트 URL을 발급받은 뒤, index.html의 <form> 태그에 action과
+        method="POST"를 연결하면 별도의 백엔드 서버 없이 실제 이메일을 전송할 수 있습니다. -->
       <form class="contact-form reveal" id="contact-form" action="https://formspree.io/f/mpprroao" method="POST">
         <div class="form-field"><label for="name">이름</label><input id="name" name="name" type="text" placeholder="이름을 입력하세요" autocomplete="name"><small class="field-error" id="name-error"></small></div>
         <div class="form-field"><label for="email">이메일</label><input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email"><small class="field-error" id="email-error"></small></div>

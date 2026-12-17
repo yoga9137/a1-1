@@ -264,7 +264,7 @@ contactForm.addEventListener("submit", async (event) => {
   // 유효성 검사를 통과하지 못하면 전송 중단
   if (!isValid) return;
 
-  // 1. 유효성 검사 통과 후 Formspree로 전송 (폼 초기화 전에 데이터 먼저 추출)
+  // 1. 유효성 검사 통과 후 Formspree (무료 메일전송 플랫폼) 로 전송 (폼 초기화 전에 데이터 먼저 추출)
   const formData = new FormData(contactForm);
   const originalBtnHTML = submitBtn.innerHTML;
   submitBtn.disabled = true;
@@ -316,6 +316,7 @@ if (GITHUB_USERNAME !== "YOUR_GITHUB_USERNAME") {
 document.querySelector("#year").textContent = new Date().getFullYear();
 loadProjects();
 
+// 타이핑 애니메이션 구현.(2026.12.17)
 document.addEventListener("DOMContentLoaded", () => {
   const target = document.getElementById("typing-title");
   const line1 = "기술을 배우고,\n";
