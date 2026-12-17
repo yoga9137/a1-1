@@ -2,6 +2,11 @@
 const GITHUB_USERNAME = "yoga9137";
 const REPO_LIMIT = 6;
 
+/*
+  JavaScript에서 querySelector는 CSS 선택자와 일치하는 첫 번째 HTML 요소 하나만 찾아오고,
+  querySelectorAll은 일치하는 모든 HTML 요소를 찾아 목록(NodeList)으로 가져오는 역할을 합니다.
+*/
+
 // const: 고정된 값이나 DOM 요소 선택 시 주로 사용.
 const root = document.documentElement;
 const themeToggle = document.querySelector(".theme-toggle");
@@ -31,12 +36,30 @@ function setTheme(theme) {
   themeToggle.setAttribute("aria-label", theme === "dark" ? "라이트 모드 전환" : "다크 모드 전환");
 }
 
+/*
+  // 1. 기존 일반 함수 방식
+  button.addEventListener("click", function() {
+    console.log("클릭됨");
+  });
+
+  // 2. 화살표 함수 방식 (function 키워드 생략하고 () => 사용함)
+  button.addEventListener("click", () => {
+    console.log("클릭됨");
+  });
+*/
+
 themeToggle.addEventListener("click", () => {
   const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
   setTheme(nextTheme);
 });
 
 menuToggle.addEventListener("click", () => {
+  /*
+    classList.toggle('active')의 작동 원리.(2026.12.18).
+    toggle은 전등 스위치처럼 클래스가 없으면 추가하고, 이미 있으면 제거하는 자바스크립트 기능입니다.
+    • 첫 번째 클릭: <ul id="nav-menu" class="nav-menu">에 active가 없으므로 추가합니다 → <ul id="nav-menu" class="nav-menu active"> (메뉴 열림)
+    • 두 번째 클릭: 이미 active가 붙어 있으므로 제거합니다 → <ul id="nav-menu" class="nav-menu"> (메뉴 닫힘)
+  */
   const isOpen = navMenu.classList.toggle("active");
   menuToggle.setAttribute("aria-expanded", String(isOpen));
   menuToggle.setAttribute("aria-label", isOpen ? "메뉴 닫기" : "메뉴 열기");
@@ -128,6 +151,13 @@ function renderError(message) {
   document.querySelector("#retry-projects").addEventListener("click", loadProjects);
 }
 
+/*
+  자바스크립트의 대표적인 배열 메서드 3가지.(2026.12.17)
+  map	 : 배열의 각 요소를 다른 형태로 변환.
+  filter : 조건에 맞는 요소만 걸러내기.
+  forEach : 배열을 하나씩 돌며 동작만 실행.
+*/
+
 // GitHub API에서 특정 사용자의 저장소(Repository) 목록을 비동기로 가져와 필터링하고
 // 화면에 표시하는 JavaScript 코드 함수.
 async function loadProjects() {
@@ -140,8 +170,8 @@ async function loadProjects() {
   projectsStatus.innerHTML = '<span class="spinner"></span> GitHub 프로젝트를 불러오는 중...';
   projectsGrid.innerHTML = "";
 
-  try {
-    // GitHub API 비동기 호출 및 예외 처리.
+  // GitHub API 비동기 호출 및 예외 처리.(엔드포인트:https://api.github.com/users/{본인아이디}/repos).
+  try {    
     const response = await fetch(
       `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?sort=updated&per_page=100`,
       { headers: { Accept: "application/vnd.github+json" } }
@@ -214,6 +244,8 @@ function showFieldError(fieldName, message) {
   field.setAttribute("aria-invalid", message ? "true" : "false");
 }
 
+/* event.preventDefault() 함수는 사용자의 행동(클릭, 폼 제출, 스크롤, 글자 입력)을 감지해 원하는 코드를 실행하고,
+  브라우저가 원래 자동으로 수행하던 기본 작동(페이지 새로고침 등)을 멈추게 한다는 뜻입니다. */
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   formFeedback.textContent = "";

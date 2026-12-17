@@ -95,6 +95,7 @@ h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.2;letter-spacing:-2px;margin
 /* ---------- Skills (모바일: 2열) ---------- */
 .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 16px;transition:transform .25s,box-shadow .25s}
+/* ---------- Skill 카드 (hover 효과) ---------- */
 .skill-card:hover,.project-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
 .skill-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--surface-2);color:var(--accent);font-size:1.35rem}
 .skill-card h3{font-size:1rem;margin:20px 0 8px}
@@ -107,6 +108,7 @@ h2{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.2;letter-spacing:-2px;margin
 .project-toolbar{display:flex;justify-content:space-between;align-items:center;margin-top:25px;margin-bottom:18px;font: .68rem 'DM Mono',monospace;letter-spacing:1px;color:var(--muted)}
 .project-toolbar select{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:9px 30px 9px 12px}
 .projects-grid{display:grid;grid-template-columns:1fr;gap:18px}
+/* ---------- 프로젝트 카드 (transition 효과) ---------- */
 .project-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:23px;min-height:210px;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
 .project-card-top{display:flex;justify-content:space-between;color:var(--accent);font-size:1.2rem}
 .project-card h3{font-size:1.08rem;margin:20px 0 8px;overflow-wrap:anywhere}

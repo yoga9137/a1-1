@@ -36,7 +36,7 @@ a1-1/
 - 다크 모드 및 [LocalStorage](#note-storage) 저장
 - [부드러운 앵커 스크롤](#note-scroll)
 - 스크롤 60px에서 헤더 스타일 변경
-- 스크롤 300px에서 맨 위로 가기(Top / ↑) 버튼 표시
+- 스크롤 300px에서 맨 위로 가기(Top / ↑) 버튼 (스크롤 탑 버튼) 표시
 - [Intersection Observer](#note-intersect) 애니메이션 (threshold: 0.2)
 
   관찰 대상 요소의 전체 면적 중 20%(0.2)가 화면에 보일 때 애니메이션을 시작합니다.
@@ -55,7 +55,7 @@ a1-1/
 ## 🗂️ 6. 기준값
 
 - 헤더 스타일 변경: `scrollY > 60`
-- 맨 위로 가기(Top / ↑) 버튼 표시: `scrollY > 300`
+- 맨 위로 가기(Top / ↑) 버튼 (스크롤 탑 버튼) 표시: `scrollY > 300`
 - 스크롤 애니메이션: Intersection Observer `threshold: 0.2`
 - [반응형 웹앱](#note-rwa) 기준: 768px(태블릿), 1024px(데스크톱)
   
