@@ -1,5 +1,5 @@
 // GitHub 사용자 이름만 본인의 계정으로 변경하세요.
-const GITHUB_USERNAME = "yoga9137";
+const GITHUB_USERNAME = "my-codyssey"; //"yoga9137";
 const REPO_LIMIT = 6;
 
 // const: 고정된 값이나 DOM 요소 선택 시 주로 사용.
