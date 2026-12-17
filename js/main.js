@@ -43,12 +43,21 @@ menuToggle.addEventListener("click", () => {
   menuToggle.textContent = isOpen ? "✕" : "☰";
 });
 
+// 모바일 메뉴를 닫고 햄버거 버튼 상태를 처음으로 되돌림.
+function closeMenu() {
+  navMenu.classList.remove("active");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "메뉴 열기");
+  menuToggle.textContent = "☰";
+}
+
 document.querySelectorAll(".nav-menu a").forEach((link) => {
-  link.addEventListener("click", () => {
-    navMenu.classList.remove("active");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.textContent = "☰";
-  });
+  link.addEventListener("click", closeMenu);
+});
+
+// 화면이 768px 이상(태블릿/데스크톱)으로 넓어지면 열려 있던 모바일 메뉴 상태를 초기화.
+window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+  if (event.matches) closeMenu();
 });
 
 // 스크롤 60px에서 헤더 스타일, 300px에서 맨 위 버튼 표시
