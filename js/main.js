@@ -149,7 +149,15 @@ async function loadProjects() {
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
       .slice(0, REPO_LIMIT);
 
-    // 테스트용: 빈 상태 강제 확인용.
+    // 테스트용: 로딩 확인용.(2026.12.17)
+    // F12 -> Network 탭 -> No throttling -> Slow 4G 확인 가능.
+
+    // 테스트용: 에러 확인용.(2026.12.17)
+    // F12 -> Network 탭 -> 하단 목록 ->
+    // https://api.github.com/users/yoga9137/repos?sort=updated&per_page=100 에서 마우스 오른쪽 클릭 ->
+    // Block request URL 선택 후 새로고침하면 에러 발생 확인 가능.
+
+    // 테스트용: 빈 상태 강제 확인용.(2026.12.17)
     //repositories = [];
 
     if (repositories.length === 0) {
