@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTA(Call To Action)와 label 연습</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>방금 배운 두 가지, 눌러서 확인하기</h1>
+  <p class="hint"><strong>받는 사람</strong>이나 <strong>보낼 내용</strong> 글자를 눌러 보세요. 입력칸으로 바로 이동하면 <code>label for</code>와 <code>id</code>가 제대로 연결된 거예요.</p>
+
+  <section class="card" aria-label="메시지 예시">
+    <label for="recipient">받는 사람</label>
+    <input id="recipient" type="text" placeholder="예: 홍익팜 선생님" autocomplete="off">
+
+    <label for="message">보낼 내용</label>
+    <textarea id="message" rows="4" placeholder="예: 내일 오후 3시에 뵙겠습니다."></textarea>
+
+    <!-- 이 페이지에서 가장 중요한 행동 하나 = CTA -->
+    <button class="cta" id="copyBtn" type="button">내용 복사하기</button>
+    <p id="status" role="status"></p>
+  </section>
+
+  <h2>코드는 이렇게 짝을 이뤄요</h2>
+  <pre>&lt;label for="recipient"&gt;받는 사람&lt;/label&gt;
+&lt;input id="recipient" type="text"&gt;
+
+&lt;label for="message"&gt;보낼 내용&lt;/label&gt;
+&lt;textarea id="message"&gt;&lt;/textarea&gt;
+
+&lt;!-- CTA: 가장 중요한 버튼 하나 --&gt;
+&lt;button class="cta"&gt;내용 복사하기&lt;/button&gt;</pre>
+
+  <h2>CSS: ‘내용 복사하기’ 버튼은 이렇게 꾸며요</h2>
+  <p>버튼에 붙은 <code>class="cta"</code>가 아래 CSS의 <code>.cta</code>와 연결돼요. 점(<code>.</code>)은 클래스를 뜻해요.</p>
+  <pre>/* CTA 버튼: 노란 배경, 큰 글자, 둥근 모서리 */
+.cta {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fee500;  /* 노란색 */
+  color: #191919;
+  font-size: 18px;
+  font-weight: 800;     /* 굵은 글자 */
+  cursor: pointer;      /* 손가락 모양 커서 */
+}
+
+/* 입력칸을 눌렀을 때 노란 테두리로 표시 */
+input:focus, textarea:focus {
+  outline: 3px solid #ffe27a;
+  border-color: #8a7a00;
+}</pre>
+  <p>HTML이 버튼의 <strong>내용과 역할</strong>을 정한다면, CSS는 <strong>색·크기·모양</strong>을 정해요. 그래서 같은 버튼이라도 CSS만 바꾸면 파란 버튼, 둥근 버튼처럼 모습이 달라져요.</p>
+
+  <h2>기억할 점 3가지</h2>
+  <ul>
+    <li><code>for</code> 값과 <code>id</code> 값은 똑같아야 해요.</li>
+    <li><code>id</code>는 한 페이지에서 중복되면 안 돼요.</li>
+    <li>CTA는 보통 페이지마다 가장 중요한 행동 <strong>하나</strong>를 크게 보여줘요. 농지 카메라 웹이라면 ‘내 밭 보기’가 그 자리예요.</li>
+  </ul>
+
+  <h2>DOM 간단한 예: 버튼으로 글자 바꾸기</h2>
+  <p class="hint">아래 버튼을 눌러 보세요. 자바스크립트가 DOM에서 글자 요소를 찾아 내용을 바꾸는 거예요.</p>
+  <section class="card" aria-label="DOM 예시">
+    <p id="domText" style="font-size:20px;font-weight:700;margin:0 0 16px">자비스가 대기 중이에요.</p>
+    <button class="cta" id="domBtn" type="button" style="background:#d9ecff">DOM으로 글자 바꾸기</button>
+    <p id="domCount" style="color:#5a6b5d;margin:12px 0 0">아직 누르지 않았어요.</p>
+  </section>
+  <pre>&lt;!-- HTML: 화면에 보이는 부분 --&gt;
+&lt;p id="domText"&gt;자비스가 대기 중이에요.&lt;/p&gt;
+&lt;button id="domBtn"&gt;DOM으로 글자 바꾸기&lt;/button&gt;
+
+// 자바스크립트: DOM에서 찾아 바꾸는 부분
+const text = document.querySelector('#domText');
+const btn = document.querySelector('#domBtn');
+
+btn.addEventListener('click', () =&gt; {
+  text.textContent = '자비스가 일하고 있어요!';
+  text.style.color = '#27632a';
+});</pre>
+  <p>HTML이 설계도라면 DOM은 브라우저가 실제로 지어 놓은 건물이에요. 그래서 자바스크립트가 <code>querySelector</code>로 요소를 찾아 글자와 색을 바꿀 수 있어요.</p>
+
+  <h2>onclick과 addEventListener, 눌러서 비교하기</h2>
+  <p class="hint">두 버튼 모두 동작을 <strong>두 개씩</strong> 붙여 뒀어요. 눌러 보면 차이가 바로 보여요.</p>
+  <section class="card" aria-label="onclick과 addEventListener 비교">
+    <button class="cta" id="onclickBtn" type="button" style="background:#ffd9d9">onclick 버튼</button>
+    <button class="cta" id="listenerBtn" type="button">addEventListener 버튼</button>
+    <ul id="eventLog" style="margin:16px 0 0;padding-left:20px"></ul>
+    <button id="removeBtn" type="button" style="margin-top:16px;padding:10px 14px;border:1.5px solid #b9c4b7;border-radius:10px;background:#fff;font-size:15px;cursor:pointer">addEventListener 두 번째 동작만 떼기</button>
+    <p id="removeStatus" style="color:#5a6b5d;margin:10px 0 0"></p>
+  </section>
+  <pre>// onclick: 뒤에 붙인 것이 앞의 것을 덮어써요
+onclickBtn.onclick = () =&gt; log('첫 번째 동작');
+onclickBtn.onclick = () =&gt; log('두 번째 동작만 실행돼요');
+
+// addEventListener: 둘 다 남아 차례로 실행돼요
+listenerBtn.addEventListener('click', first);
+listenerBtn.addEventListener('click', second);
+
+// 필요 없으면 하나만 뗄 수 있어요
+listenerBtn.removeEventListener('click', second);</pre>
+  <p>자비스의 ‘내용 복사하기’ 버튼으로 치면, 한 번 눌렀을 때 <strong>복사하기</strong>와 <strong>“복사됐어요” 표시하기</strong>를 따로 붙여 둘 수 있는 게 <code>addEventListener</code>예요.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 const GITHUB_USERNAME = "yoga9137";
 const REPO_LIMIT = 6;
 
+// const: 고정된 값이나 DOM 요소 선택 시 주로 사용.
 const root = document.documentElement;
 const themeToggle = document.querySelector(".theme-toggle");
 const menuToggle = document.querySelector(".menu-toggle");
@@ -13,6 +14,7 @@ const projectsStatus = document.querySelector("#projects-status");
 const languageFilter = document.querySelector("#language-filter");
 const projectCount = document.querySelector("#project-count");
 
+// let: 상태나 횟수처럼 변하는 값을 저장할 때 사용.
 let repositories = [];
 let selectedLanguage = "all";
 
