@@ -75,7 +75,17 @@ a1-1/
 - [x] `GITHUB_USERNAME`을 실제 아이디로 변경(예:yoga9137)
 - [x] 자기소개 문구 및 기술 목록 수정
 - [x] 프로필 이미지 `images/profile.webp` 삽입 및 의미 있는 `alt` 작성
-- [x] GitHub API 성공/실패/빈 상태 확인
+- [x] GitHub API 로딩/에러/빈 상태 UI 확인
+
+- 로딩 상태
+![로딩](./images/gitloading.png)
+
+- 에러 상태
+![에러](./images/giterror.png)
+
+- 빈 상태
+![빈상태](./images/gitempty.png)
+
 - [x] 모바일·태블릿·데스크톱 화면 확인
 - [x] 라이트/다크 모드 새로고침 유지 확인
 - [x] 폼 필수값 및 이메일 형식 검사 확인

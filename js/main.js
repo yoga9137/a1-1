@@ -100,7 +100,8 @@ function renderFilteredProjects() {
   const filtered = selectedLanguage === "all"
     ? repositories
     : repositories.filter(({ language }) => language === selectedLanguage);
-  if (filtered.length === 0) {
+
+    if (filtered.length === 0) {
     projectsGrid.innerHTML = "";
     projectsStatus.hidden = false;
     projectsStatus.textContent = "선택한 언어의 프로젝트가 없습니다.";
@@ -148,6 +149,9 @@ async function loadProjects() {
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
       .slice(0, REPO_LIMIT);
 
+    // 테스트용: 빈 상태 강제 확인용.
+    //repositories = [];
+
     if (repositories.length === 0) {
       projectsStatus.hidden = false;
       projectsStatus.textContent = "표시할 프로젝트가 없습니다.";
@@ -168,7 +172,7 @@ async function loadProjects() {
   catch (error) 
   {
     // 네트워크 오류나 API 에러가 발생하면 예외 처리.
-    renderError(error.message || "프로젝트를 불러올 수 없습니다.");
+    renderError("프로젝트를 불러올 수 없습니다.");
   }
 }
 
