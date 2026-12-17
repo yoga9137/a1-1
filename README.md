@@ -17,7 +17,7 @@ a1-1/
 ├── index.html
 ├── README.md
 ├── css/
-│   └── style.css
+│   └── styles.css
 ├── js/
 │   └── main.js
 └── images/
@@ -26,7 +26,7 @@ a1-1/
 ## 🗂️ 3. 사용 기술
 
 - HTML5 [시맨틱 태그](#note-semantic)
-- CSS3 변수, [Flexbox, Grid](#note-flexbox), 미디어 쿼리
+- CSS3 변수, [Flexbox, Grid](#note-flexbox), [미디어 쿼리](#note-media)
 - 순수 JavaScript ([DOM](#note-dom), 이벤트, 배열 메서드, Fetch, async/await)
 - [GitHub REST API](#note-api)
 
@@ -216,6 +216,9 @@ a1-1/
 * <a id="note-flexbox">**Flexbox & Grid (플렉스박스 & 그리드)**</a>
   
   웹페이지의 요소들을 가로 또는 세로로 깔끔하게 정렬하고 배치하기 위한 최신 CSS 레이아웃 기술입니다. Flexbox는 주로 1차원(한 줄) 정렬에, Grid는 2차원(바둑판 형태의 행과 열) 배치에 유리합니다.
+
+* <a id="note-media">미디어 쿼리(Media Query)</a>
+CSS에서 화면의 크기나 기기 환경에 따라 다른 스타일을 적용할 수 있게 해주는 기능입니다. PC, 태블릿, 스마트폰처럼 화면 너비가 다른 기기에서도 레이아웃이 깨지지 않게 만드는 반응형 웹 디자인(Responsive Web Design)의 핵심입니다.
 
 * **호버 효과 (Hover) & 트랜지션 (Transition)**
   

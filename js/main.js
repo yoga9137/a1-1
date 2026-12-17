@@ -1,5 +1,5 @@
 // GitHub 사용자 이름만 본인의 계정으로 변경하세요.
-const GITHUB_USERNAME = "my-codyssey"; //"yoga9137";
+const GITHUB_USERNAME = "yoga9137";
 const REPO_LIMIT = 6;
 
 // const: 고정된 값이나 DOM 요소 선택 시 주로 사용.
@@ -118,6 +118,8 @@ function renderError(message) {
   document.querySelector("#retry-projects").addEventListener("click", loadProjects);
 }
 
+// GitHub API에서 특정 사용자의 저장소(Repository) 목록을 비동기로 가져와 필터링하고
+// 화면에 표시하는 JavaScript 코드 함수.
 async function loadProjects() {
   if (!GITHUB_USERNAME || GITHUB_USERNAME === "YOUR_GITHUB_USERNAME") {
     renderError("js/main.js에서 GITHUB_USERNAME을 본인의 GitHub 아이디로 설정하세요.");
@@ -129,6 +131,7 @@ async function loadProjects() {
   projectsGrid.innerHTML = "";
 
   try {
+    // GitHub API 비동기 호출 및 예외 처리.
     const response = await fetch(
       `https://api.github.com/users/${encodeURIComponent(GITHUB_USERNAME)}/repos?sort=updated&per_page=100`,
       { headers: { Accept: "application/vnd.github+json" } }
@@ -152,13 +155,19 @@ async function loadProjects() {
       return;
     }
 
+    // repositories: 프로젝트 이름, 설명, 날짜, 언어 등 온갖 정보가 다 들어있는 객체들의 배열.
+    // JavaScript의 내장 메서드 map 함수를 사용해서 배열의 각 요소 중에 language 속성을 하나씩 꺼내서,
+    // 원하는 형태로 변환한 뒤, '새로운 배열'을 만듦.
     const languages = [...new Set(repositories.map(({ language }) => language).filter(Boolean))].sort();
     languageFilter.innerHTML = '<option value="all">모든 언어</option>' +
       languages.map((language) => `<option value="${escapeHTML(language)}">${escapeHTML(language)}</option>`).join("");
     selectedLanguage = "all";
     languageFilter.value = "all";
     renderFilteredProjects();
-  } catch (error) {
+  }
+  catch (error) 
+  {
+    // 네트워크 오류나 API 에러가 발생하면 예외 처리.
     renderError(error.message || "프로젝트를 불러올 수 없습니다.");
   }
 }
