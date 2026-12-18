@@ -1,10 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
 
 /* =====================================================
-   모바일 퍼스트(Mobile First) 구성
+   모바일 퍼스트(Mobile First) 구성.(min-width 사용)
    - 기본 스타일 = 모바일(~767px)
    - @media (min-width: 768px)  : 태블릿 이상에서 덮어쓰기
    - @media (min-width: 1024px) : 데스크톱 이상에서 덮어쓰기
+   
+   참고: 데스크톱 퍼스트 (max-width 사용)
    ===================================================== */
 
 /* ---------- 변수 ---------- */
